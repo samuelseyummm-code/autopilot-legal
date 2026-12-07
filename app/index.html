@@ -269,6 +269,13 @@
     return d.app;
   }
 
+  async function videoUrl(path) {
+    const r = await fetch(API + "/contents/" + path.split("/").map(encodeURIComponent).join("/") + "?ref=main", { headers: {
+      "Authorization": "Bearer " + token(), "Accept": "application/vnd.github.raw+json", "X-GitHub-Api-Version": "2022-11-28" } });
+    if (!r.ok) throw new Error(`Video nicht gefunden (${r.status})`);
+    return URL.createObjectURL(new Blob([await r.blob()], { type: "video/mp4" }));
+  }
+
   const dispatch = (id) => gh("/actions/workflows/approve.yml/dispatches", { method: "POST",
     body: JSON.stringify({ ref: "main", inputs: { id } }) });
 
@@ -385,6 +392,7 @@
       const c = document.createElement("div"); c.className = "approval";
       c.innerHTML = `<div class="title">${esc(a.title)}</div><div class="meta">${esc(a.type)}</div>
         <div class="body"></div><div class="meta">${esc(a.meta || "")}</div>
+        ${a.video && !demo ? '<div class="vid"><button class="btn no watch" style="margin-top:12px;width:100%">▶ Video ansehen</button></div>' : ""}
         <div class="btns"><button class="no">Ablehnen</button><button class="ok">Genehmigen</button></div><div class="msg"></div>`;
       c.querySelector(".body").textContent = a.body;
       const decide = async (ok) => {
@@ -396,6 +404,16 @@
           msg.textContent = ok ? "Genehmigt ✓ – wird jetzt gepostet (falls fällig) oder zur geplanten Zeit." : "Abgelehnt – wird nicht gepostet.";
           setTimeout(() => renderApprovals(list, demo), 2500);
         } catch (e) { msg.textContent = "Hat nicht geklappt: " + e.message; c.querySelectorAll("button").forEach(b => b.disabled = false); }
+      };
+      const watch = c.querySelector(".watch");
+      if (watch) watch.onclick = async () => {
+        watch.disabled = true; watch.textContent = "Lädt …";
+        try {
+          const v = document.createElement("video");
+          v.src = await videoUrl(a.video); v.controls = true; v.playsInline = true; v.autoplay = true;
+          v.style.cssText = "width:100%;max-height:70vh;border-radius:12px;margin-top:12px;background:#000";
+          watch.replaceWith(v);
+        } catch (e) { watch.disabled = false; watch.textContent = "▶ Video ansehen – " + e.message; }
       };
       c.querySelector(".ok").onclick = () => decide(true);
       c.querySelector(".no").onclick = () => decide(false);
