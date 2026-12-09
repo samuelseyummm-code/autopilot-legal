@@ -72,7 +72,7 @@
   .tt .name { font-weight: 600; }
   .tt-cap { white-space: pre-wrap; font: inherit; font-size: 14px; background: rgba(127,127,127,.08); border-radius: 10px; padding: 10px 12px; margin: 10px 0; user-select: all; }
   .tt-btns { display: flex; gap: 8px; }
-  .tt-btns .btn { flex: 1; }
+  .tt-btns .btn { flex: 1; text-align: center; text-decoration: none; }
   .tt-done { opacity: .5; }
   .row .name { font-weight: 600; }
   .row .sub { font-size: 13px; color: var(--muted); margin-top: 2px; }
@@ -209,7 +209,7 @@
         <li>Auf <b>Weiter</b> → in das Beschreibungsfeld tippen → <b>Einfügen</b> → <b>Posten</b>.</li>
         <li>Hier auf <b>Erledigt</b> tippen.</li>
       </ol>
-      <div class="sub">Die Entwürfe gibt es nur in der Handy-App, nicht auf tiktok.com im Browser.</div>
+      <div class="sub">Die Entwürfe gibt es nur in der Handy-App. <b>Am Computer:</b> „Video (Drive)“ → herunterladen → „Am Computer hochladen“ → Video reinziehen → Beschreibung einfügen → Posten. Dann im Handy den Entwurf löschen.</div>
     </div>
     <div id="tt-drafts"></div>
   </section>
@@ -467,7 +467,8 @@
       const when = new Date(d.at).toLocaleString("de-DE", { weekday: "short", day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" });
       c.innerHTML = `<div class="name">${esc(d.title)}</div><div class="sub">Entwurf seit ${esc(when)}${isDone ? " · erledigt" : ""}</div>
         <pre class="tt-cap">${esc(d.caption)}</pre>
-        <div class="tt-btns"><button class="btn yes tt-copy">Kopieren</button><button class="btn no tt-mark">${isDone ? "Doch nicht erledigt" : "Erledigt"}</button></div>`;
+        <div class="tt-btns"><button class="btn yes tt-copy">Kopieren</button><button class="btn no tt-mark">${isDone ? "Doch nicht erledigt" : "Erledigt"}</button></div>
+        <div class="tt-btns" style="margin-top:8px">${d.video_url ? `<a class="btn no" href="${esc(d.video_url)}" target="_blank" rel="noopener">Video (Drive)</a>` : ""}<a class="btn no" href="https://www.tiktok.com/tiktokstudio/upload" target="_blank" rel="noopener">Am Computer hochladen</a></div>`;
       c.querySelector(".tt-copy").onclick = async (ev) => {
         try { await navigator.clipboard.writeText(d.caption); }
         catch { const t = document.createElement("textarea"); t.value = d.caption; document.body.appendChild(t); t.select(); document.execCommand("copy"); t.remove(); }
