@@ -67,6 +67,13 @@
 
   .row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 0; border-bottom: 1px solid var(--line); }
   .row:last-child { border-bottom: 0; }
+  .tt-help ol { margin: 8px 0 8px 18px; padding: 0; line-height: 1.6; }
+  .tt-help .sub, .tt .sub { font-size: 13px; color: var(--muted); }
+  .tt .name { font-weight: 600; }
+  .tt-cap { white-space: pre-wrap; font: inherit; font-size: 14px; background: rgba(127,127,127,.08); border-radius: 10px; padding: 10px 12px; margin: 10px 0; user-select: all; }
+  .tt-btns { display: flex; gap: 8px; }
+  .tt-btns .btn { flex: 1; }
+  .tt-done { opacity: .5; }
   .row .name { font-weight: 600; }
   .row .sub { font-size: 13px; color: var(--muted); margin-top: 2px; }
   .status { font-size: 12px; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); white-space: nowrap; }
@@ -128,6 +135,7 @@
   <nav>
     <button class="active" data-tab="stats">Übersicht</button>
     <button data-tab="plan">Planen</button>
+    <button data-tab="tiktok">TikTok <span id="tt-badge"></span></button>
     <button data-tab="approvals">Freigaben <span id="badge"></span></button>
     <button data-tab="accounts">Verbindungen</button>
   </nav>
@@ -188,6 +196,22 @@
       <div class="btns"><button class="ok" type="submit" id="f-submit">Einplanen</button></div>
       <div class="msg" id="f-msg"></div>
     </form>
+  </section>
+
+  <!-- TikTok-Entwürfe -->
+  <section id="tab-tiktok">
+    <h2>TikTok-Entwürfe</h2>
+    <div class="card tt-help">
+      <b>So veröffentlichst du einen Entwurf</b>
+      <ol>
+        <li>Unten bei einem Video auf <b>Kopieren</b> tippen.</li>
+        <li><b>TikTok-App auf dem Handy</b> öffnen → <b>Posteingang</b> → Nachricht „Dein Video ist bereit“ antippen.</li>
+        <li>Auf <b>Weiter</b> → in das Beschreibungsfeld tippen → <b>Einfügen</b> → <b>Posten</b>.</li>
+        <li>Hier auf <b>Erledigt</b> tippen.</li>
+      </ol>
+      <div class="sub">Die Entwürfe gibt es nur in der Handy-App, nicht auf tiktok.com im Browser.</div>
+    </div>
+    <div id="tt-drafts"></div>
   </section>
 
   <!-- Freigaben -->
@@ -427,6 +451,37 @@
     box.innerHTML = list.map(s => `<div class="row"><div><div class="name">${esc(s.title)}</div><div class="sub">${esc(s.meta)} · ${esc(s.type.replace("Post · ", ""))}</div></div><span class="pill">${esc(s.status)}</span></div>`).join("");
   }
 
+  const TT_DONE = "autopilot_tt_done";
+  function renderTikTok(list) {
+    const box = $("#tt-drafts");
+    const done = new Set(JSON.parse(localStorage.getItem(TT_DONE) || "[]"));
+    list = list || [];
+    const open = list.filter(d => !done.has(d.id));
+    $("#tt-badge").textContent = open.length ? open.length : "";
+    if (!list.length) { box.innerHTML = '<div class="empty">Noch keine Entwürfe.</div>'; return; }
+    box.innerHTML = "";
+    [...open, ...list.filter(d => done.has(d.id))].forEach(d => {
+      const isDone = done.has(d.id);
+      const c = document.createElement("div");
+      c.className = "card tt" + (isDone ? " tt-done" : "");
+      const when = new Date(d.at).toLocaleString("de-DE", { weekday: "short", day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" });
+      c.innerHTML = `<div class="name">${esc(d.title)}</div><div class="sub">Entwurf seit ${esc(when)}${isDone ? " · erledigt" : ""}</div>
+        <pre class="tt-cap">${esc(d.caption)}</pre>
+        <div class="tt-btns"><button class="btn yes tt-copy">Kopieren</button><button class="btn no tt-mark">${isDone ? "Doch nicht erledigt" : "Erledigt"}</button></div>`;
+      c.querySelector(".tt-copy").onclick = async (ev) => {
+        try { await navigator.clipboard.writeText(d.caption); }
+        catch { const t = document.createElement("textarea"); t.value = d.caption; document.body.appendChild(t); t.select(); document.execCommand("copy"); t.remove(); }
+        ev.target.textContent = "Kopiert ✓"; setTimeout(() => ev.target.textContent = "Kopieren", 1800);
+      };
+      c.querySelector(".tt-mark").onclick = () => {
+        isDone ? done.delete(d.id) : done.add(d.id);
+        localStorage.setItem(TT_DONE, JSON.stringify([...done]));
+        renderTikTok(list);
+      };
+      box.appendChild(c);
+    });
+  }
+
   function renderKpis(k) {
     $("#kpi-reach").textContent = fmt(k.reach); $("#kpi-reach-d").textContent = k.reachDelta;
     $("#kpi-eng").textContent = fmt(k.eng); $("#kpi-eng-d").textContent = k.engDelta;
@@ -504,7 +559,7 @@
   document.querySelectorAll("nav button").forEach(btn => btn.addEventListener("click", () => { showTab(btn.dataset.tab); history.replaceState(null, "", "#" + btn.dataset.tab); }));
   document.querySelectorAll("[data-goto]").forEach(b => b.addEventListener("click", () => showTab(b.dataset.goto)));
   const fromHash = location.hash.slice(1);
-  if (["stats", "plan", "approvals", "accounts"].includes(fromHash)) showTab(fromHash);
+  if (["stats", "plan", "tiktok", "approvals", "accounts"].includes(fromHash)) showTab(fromHash);
 
   // ---------- Start ----------
   const splash = $("#splash");
@@ -523,6 +578,7 @@
     renderAccounts(d.accounts);
     renderApprovals(d.approvals, d.demo);
     renderScheduled(d.scheduled);
+    renderTikTok(d.tiktok_drafts);
     renderLink();
   }
 
