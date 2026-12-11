@@ -133,44 +133,74 @@
   <div class="banner" id="demo-banner" hidden>Beispieldaten. <button data-goto="accounts">App verbinden</button>, um deine echten Zahlen zu sehen.</div>
 
   <nav>
-    <button class="active" data-tab="stats">Übersicht</button>
+    <button class="active" data-tab="stats-tiktok">TikTok-Statistik</button>
+    <button data-tab="stats-youtube">YouTube-Statistik</button>
     <button data-tab="plan">Planen</button>
-    <button data-tab="tiktok">TikTok <span id="tt-badge"></span></button>
+    <button data-tab="tiktok">TikTok-Entwürfe <span id="tt-badge"></span></button>
     <button data-tab="approvals">Freigaben <span id="badge"></span></button>
     <button data-tab="accounts">Verbindungen</button>
   </nav>
 
-  <!-- Übersicht -->
-  <section id="tab-stats" class="active">
-    <div class="kpis">
-      <div class="card kpi"><div class="label">Reichweite (7 Tage)</div><div class="value" id="kpi-reach">–</div><div class="delta" id="kpi-reach-d"></div></div>
-      <div class="card kpi"><div class="label">Interaktionen (7 Tage)</div><div class="value" id="kpi-eng">–</div><div class="delta" id="kpi-eng-d"></div></div>
-      <div class="card kpi"><div class="label">Follower gesamt</div><div class="value" id="kpi-fol">–</div><div class="delta" id="kpi-fol-d"></div></div>
-      <div class="card kpi"><div class="label">Posts geplant</div><div class="value" id="kpi-plan">–</div><div class="delta">nächste 14 Tage</div></div>
+  <!-- Statistik TikTok -->
+  <section id="tab-stats-tiktok" class="active">
+    <h2>Zuletzt gepostet</h2>
+    <div class="card"><div id="tiktok-last-title" style="font-weight:600">–</div><div class="delta" id="tiktok-last-when" style="font-size:12px;color:var(--muted);margin-top:2px"></div></div>
+    <div class="kpis" style="margin-top:12px">
+      <div class="card kpi"><div class="label">Aufrufe</div><div class="value" id="tiktok-l-views">–</div></div>
+      <div class="card kpi"><div class="label">Likes</div><div class="value" id="tiktok-l-likes">–</div></div>
+      <div class="card kpi"><div class="label">Kommentare</div><div class="value" id="tiktok-l-comments">–</div></div>
+      <div class="card kpi"><div class="label">Follower gesamt</div><div class="value" id="tiktok-fol">–</div><div class="delta" id="tiktok-fol-d"></div></div>
     </div>
 
-    <h2>Reichweite pro Tag</h2>
-    <div class="card">
-      <svg class="chart" id="chart-trend" viewBox="0 0 600 220" role="img" aria-label="Reichweite pro Tag"></svg>
-      <div class="legend" id="legend-trend"></div>
+    <h2>Letzte 7 Tage (alle Videos)</h2>
+    <div class="kpis">
+      <div class="card kpi"><div class="label">Aufrufe</div><div class="value" id="tiktok-v7">–</div><div class="delta" id="tiktok-v7-d"></div></div>
+      <div class="card kpi"><div class="label">Interaktionen</div><div class="value" id="tiktok-e7">–</div><div class="delta" id="tiktok-e7-d"></div></div>
+    </div>
+    <div class="card" style="margin-top:12px">
+      <svg class="chart" id="chart-trend-tiktok" viewBox="0 0 600 220" role="img" aria-label="Aufrufe pro Tag"></svg>
     </div>
 
     <h2>Was läuft</h2>
     <div class="card good-bad">
-      <div><h3>Gut</h3><ul id="good"></ul></div>
-      <div><h3>Schlecht</h3><ul id="bad"></ul></div>
+      <div><h3>Gut</h3><ul id="good-tiktok"></ul></div>
+      <div><h3>Schlecht</h3><ul id="bad-tiktok"></ul></div>
     </div>
 
-    <div id="learned-wrap" hidden>
-      <h2>Das hat der Autopilot gelernt</h2>
-      <div class="card"><ul class="plain" id="learned"></ul></div>
-    </div>
-
-    <h2>Beste Inhalte</h2>
-    <div class="card"><svg class="chart" id="chart-top" viewBox="0 0 600 220" role="img" aria-label="Beste Inhalte"></svg></div>
+    <h2>Beste Videos</h2>
+    <div class="card"><svg class="chart" id="chart-top-tiktok" viewBox="0 0 600 220" role="img" aria-label="Beste Videos"></svg></div>
   </section>
 
-  <!-- Planen -->
+  <!-- Statistik YouTube -->
+  <section id="tab-stats-youtube">
+    <h2>Zuletzt gepostet</h2>
+    <div class="card"><div id="youtube-last-title" style="font-weight:600">–</div><div class="delta" id="youtube-last-when" style="font-size:12px;color:var(--muted);margin-top:2px"></div></div>
+    <div class="kpis" style="margin-top:12px">
+      <div class="card kpi"><div class="label">Aufrufe</div><div class="value" id="youtube-l-views">–</div></div>
+      <div class="card kpi"><div class="label">Likes</div><div class="value" id="youtube-l-likes">–</div></div>
+      <div class="card kpi"><div class="label">Kommentare</div><div class="value" id="youtube-l-comments">–</div></div>
+      <div class="card kpi"><div class="label">Follower gesamt</div><div class="value" id="youtube-fol">–</div><div class="delta" id="youtube-fol-d"></div></div>
+    </div>
+
+    <h2>Letzte 7 Tage (alle Videos)</h2>
+    <div class="kpis">
+      <div class="card kpi"><div class="label">Aufrufe</div><div class="value" id="youtube-v7">–</div><div class="delta" id="youtube-v7-d"></div></div>
+      <div class="card kpi"><div class="label">Interaktionen</div><div class="value" id="youtube-e7">–</div><div class="delta" id="youtube-e7-d"></div></div>
+    </div>
+    <div class="card" style="margin-top:12px">
+      <svg class="chart" id="chart-trend-youtube" viewBox="0 0 600 220" role="img" aria-label="Aufrufe pro Tag"></svg>
+    </div>
+
+    <h2>Was läuft</h2>
+    <div class="card good-bad">
+      <div><h3>Gut</h3><ul id="good-youtube"></ul></div>
+      <div><h3>Schlecht</h3><ul id="bad-youtube"></ul></div>
+    </div>
+
+    <h2>Beste Videos</h2>
+    <div class="card"><svg class="chart" id="chart-top-youtube" viewBox="0 0 600 220" role="img" aria-label="Beste Videos"></svg></div>
+  </section>
+
   <section id="tab-plan">
     <h2>Als Nächstes</h2>
     <div class="card" id="scheduled"></div>
@@ -304,8 +334,8 @@
     body: JSON.stringify({ ref: "main", inputs: { id } }) });
 
   // ---------- Diagramme (Design wie Original) ----------
-  function drawTrend(data) {
-    const svg = $("#chart-trend"); svg.innerHTML = "";
+  function drawTrend(data, svgSel = "#chart-trend", legendSel = "#legend-trend") {
+    const svg = $(svgSel); svg.innerHTML = "";
     const W = 600, H = 220, pad = { l: 40, r: 10, t: 10, b: 28 };
     const all = data.series.flatMap(s => s.values);
     const max = Math.max(...all, 10) * 1.1;
@@ -328,7 +358,7 @@
       });
       svg.appendChild(el("text", { x: pad.l + i * groupW + groupW / 2, y: H - 8, fill: "#8a8780", "font-size": 11, "text-anchor": "middle" }, l));
     });
-    const legend = $("#legend-trend"); legend.innerHTML = "";
+    const legend = legendSel ? $(legendSel) : null; if (!legend) return; legend.innerHTML = "";
     data.series.forEach((s, si) => {
       const span = document.createElement("span");
       span.textContent = "■ " + s.name;
@@ -337,8 +367,8 @@
     });
   }
 
-  function drawTop(items) {
-    const svg = $("#chart-top"); svg.innerHTML = "";
+  function drawTop(items, svgSel = "#chart-top") {
+    const svg = $(svgSel); svg.innerHTML = "";
     const total = items.reduce((s, i) => s + i.value, 0);
     if (!items.length || !total) {
       svg.setAttribute("viewBox", "0 0 600 60");
@@ -483,12 +513,27 @@
     });
   }
 
-  function renderKpis(k) {
-    $("#kpi-reach").textContent = fmt(k.reach); $("#kpi-reach-d").textContent = k.reachDelta;
-    $("#kpi-eng").textContent = fmt(k.eng); $("#kpi-eng-d").textContent = k.engDelta;
-    $("#kpi-fol").textContent = fmt(k.followers); $("#kpi-fol-d").textContent = k.followersDelta;
-    $("#kpi-plan").textContent = k.planned;
+  function renderPlatformPage(p, pg, d) {
+    pg = pg || { last: null, trend: { labels: [], series: [{ name: p, values: [] }] }, top: [] };
+    const l = pg.last;
+    $("#" + p + "-last-title").textContent = l ? l.title : "Noch kein Video mit Zahlen";
+    $("#" + p + "-last-when").textContent = l ? "gepostet " + new Date(l.posted_at).toLocaleString("de-DE", { dateStyle: "short", timeStyle: "short" }) + " Uhr" : "";
+    $("#" + p + "-l-views").textContent = l ? fmt(l.views) : "–";
+    $("#" + p + "-l-likes").textContent = l ? fmt(l.likes) : "–";
+    $("#" + p + "-l-comments").textContent = l ? fmt(l.comments) : "–";
+    $("#" + p + "-fol").textContent = pg.followers == null ? "–" : fmt(pg.followers);
+    $("#" + p + "-fol-d").textContent = pg.followersDelta || "";
+    $("#" + p + "-v7").textContent = fmt(pg.views7); $("#" + p + "-v7-d").textContent = pg.views7Delta || "";
+    $("#" + p + "-e7").textContent = fmt(pg.eng7); $("#" + p + "-e7-d").textContent = pg.eng7Delta || "";
+    drawTrend(pg.trend, "#chart-trend-" + p, null);
+    const other = p === "tiktok" ? "YouTube" : "TikTok";
+    const mine = (a) => (a || []).filter(x => !String(typeof x === "string" ? x : x.text).startsWith(other));
+    renderList("#good-" + p, mine(d.good));
+    renderList("#bad-" + p, mine(d.bad));
+    drawTop(pg.top, "#chart-top-" + p);
   }
+
+  function renderKpis() {}
 
   function renderList(id, items) {
     const ul = $(id); ul.innerHTML = "";
@@ -560,7 +605,8 @@
   document.querySelectorAll("nav button").forEach(btn => btn.addEventListener("click", () => { showTab(btn.dataset.tab); history.replaceState(null, "", "#" + btn.dataset.tab); }));
   document.querySelectorAll("[data-goto]").forEach(b => b.addEventListener("click", () => showTab(b.dataset.goto)));
   const fromHash = location.hash.slice(1);
-  if (["stats", "plan", "tiktok", "approvals", "accounts"].includes(fromHash)) showTab(fromHash);
+  if (fromHash === "stats") showTab("stats-tiktok");
+  else if (["stats-tiktok", "stats-youtube", "plan", "tiktok", "approvals", "accounts"].includes(fromHash)) showTab(fromHash);
 
   // ---------- Start ----------
   const splash = $("#splash");
@@ -569,13 +615,9 @@
   function render(d) {
     $("#demo-banner").hidden = !d.demo;
     $("#updated").textContent = d.updated ? new Date(d.updated).toLocaleString("de-DE", { dateStyle: "short", timeStyle: "short" }) : "";
-    renderKpis(d.kpis);
-    drawTrend(d.trend);
-    renderList("#good", d.good);
-    renderList("#bad", d.bad);
-    $("#learned-wrap").hidden = !(d.learned && d.learned.length);
-    renderList("#learned", d.learned);
-    drawTop(d.top);
+    const pages = d.pages || {};
+    renderPlatformPage("tiktok", pages.tiktok || (d.demo ? { last: { title: "Beispiel-Video", views: 1200, likes: 90, comments: 12, posted_at: new Date().toISOString() }, followers: 3870, followersDelta: "+58 diese Woche", views7: 18420, views7Delta: "+12 % zur Vorwoche", eng7: 2310, eng7Delta: "+4 %", trend: { labels: DEMO.trend.labels, series: [DEMO.trend.series[0]] }, top: DEMO.top } : null), d);
+    renderPlatformPage("youtube", pages.youtube, d);
     renderAccounts(d.accounts);
     renderApprovals(d.approvals, d.demo);
     renderScheduled(d.scheduled);
